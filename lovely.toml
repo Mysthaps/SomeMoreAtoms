@@ -1,0 +1,20 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+[[patches]]
+[patches.pattern]
+target = 'states/AtomMap.lua'
+pattern = """table.insert(ringparams.objects, object)"""
+position = "at"
+payload = """
+for i = 1, (objectData.type == "Level" and 6 or 1) do
+    if i > 1 then
+        local obj_copy = self:createObject(objectData, layer)
+        table.insert(ringparams.objects, obj_copy)
+    else
+        table.insert(ringparams.objects, object)
+    end
+end"""
+match_indent = true
